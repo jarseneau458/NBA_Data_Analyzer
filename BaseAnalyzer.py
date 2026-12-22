@@ -14,7 +14,7 @@ class BaseAnalyzer:
         opponent = find_teams_by_full_name(opponent)[0]['abbreviation']
         matchup_df = self.df[self.df['MATCHUP'].str.contains(opponent, na=False)]
         if len(matchup_df) == 0:
-            return {"No matchups found for the given opponent."}
+            return {"Error":"No matchups found for the given opponent."}
         matchup_avgs = matchup_df[self.stats_tracked].mean().round(1).to_dict()
 
         return{"Opponent": opponent,"Games Played": len(matchup_df),

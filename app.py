@@ -33,6 +33,7 @@ if st.sidebar.button("Analyze"):
 
     if 'analyze_team' in st.session_state:
         del st.session_state['analyze_team']
+
     try:
         with st.spinner(f"Analyzing {search_query}..."):
             team_search = find_teams_by_full_name(search_query)

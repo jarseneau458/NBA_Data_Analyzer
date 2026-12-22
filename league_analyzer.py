@@ -36,8 +36,6 @@ def get_league_leaders(min_games=0, season='2025-26', season_type='Regular Seaso
 
 
     for stat in stats_to_track:
-
-
         per_game_col = f"{stat}_PER_GAME"
         #  divide the stat total by Games Played to get average.
         filtered_df[per_game_col] = filtered_df[stat] / filtered_df['GP']
