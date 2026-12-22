@@ -46,7 +46,7 @@ A web app that allows a user to search players or teams and analyze thier stats 
 
 ### Running the App
 * Visit: [https://custom-nba-data-analyzer.streamlit.app/](https://custom-nba-data-analyzer.streamlit.app/) 
-* OR
+*** OR ***
 * Run it locally using...
 
 ```bash
