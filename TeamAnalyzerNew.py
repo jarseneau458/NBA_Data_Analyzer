@@ -1,6 +1,9 @@
 from nba_api.stats.endpoints import TeamDashboardByGeneralSplits, teamgamelog
 from nba_api.stats.static.teams import find_teams_by_full_name
-
+import sqlite3
+import pandas as pd
+from nba_api.stats.static.teams import find_teams_by_full_name
+import os
 from BaseAnalyzer import BaseAnalyzer
 
 
@@ -16,8 +19,15 @@ class TeamAnalyzer(BaseAnalyzer):
                               'FTM', 'FTA', 'TOV', 'PF']
         self.advanced_team_stats_list = ['OFF_RATING', 'DEF_RATING']
 
-        log = teamgamelog.TeamGameLog(team_id=self.team_id, season=self.season, season_type_all_star=self.season_type)
-        self.df = log.get_data_frames()[0]
+        conn = sqlite3.connect("nba_data.db")
+        query = """
+                SELECT * FROM team_game_logs
+                WHERE TEAM_ID = ? AND SEASON = ? AND SEASON_TYPE = ?
+                ORDER BY GAME_DATE DESC
+                """
+        self.df = pd.read_sql_query(query, conn, params=(self.team_id, self.season, self.season_type))
+        conn.close()
+
         self.last_10 = self.df.head(10)
         self.last_5 = self.df.head(5)
 

@@ -42,9 +42,9 @@ def get_season_info():
     """
     Collects season information including season year and type from user input.
     """
-    season = input("Enter the season (e.g., 2025-26): ").strip()
+    season = input("Enter the season (e.g., 2026-27): ").strip()
     if not season:
-        season = '2025-26'
+        season = '2026-27'
 
     season_type_input = input("Enter season type (1. Regular Season, 2. Playoffs, 3. All Star): ").strip()
     if season_type_input == '2':

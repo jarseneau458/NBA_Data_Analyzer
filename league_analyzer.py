@@ -1,23 +1,23 @@
+import os
+import sqlite3
+import pandas as pd
 from nba_api.stats.endpoints import leagueleaders
 
 
 def get_league_leaders(min_games=0, season='2025-26', season_type='Regular Season'):
     """
-    Fetches the pre-calculated league leaders directly from the NBA API.
+    Fetches the pre-calculated league leaders from the database.
     Filters the results by a minimum games played threshold.
     """
 
-    # Get the data directly from the NBA API's LeagueLeaders endpoint
-    try:
-        leaders = leagueleaders.LeagueLeaders(
-            season=season,
-            season_type_all_star=season_type,
-            stat_category_abbreviation='PTS'
-        )
-        df = leaders.get_data_frames()[0]
-    except Exception as e:
-        print(f"Error fetching data from NBA API: {e}")
-        return {}
+
+    conn = sqlite3.connect("nba_data.db")
+    query = """
+                SELECT * FROM league_leaders
+                WHERE SEASON = ? AND SEASON_TYPE = ? 
+                """
+    df = pd.read_sql_query(query, conn, params=(season, season_type))
+    conn.close()
 
     if df.empty:
         print("No data found.")

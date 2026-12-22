@@ -22,7 +22,7 @@ st.markdown("<h3 style='text-align: center;'>Enter player or team name on the se
 
 st.sidebar.header("Search")
 search_query = st.sidebar.text_input("Enter player or team name:", value="", key="search_query")
-season = st.sidebar.text_input("Enter season (e.g., 2025-26):", value="2025-26")
+season = st.sidebar.selectbox("Select season:", ("2026-27", "2025-26"))
 season_type = st.sidebar.selectbox("Select season type:", ("Regular Season", "Playoffs", "All Star Game"))
 
 if st.sidebar.button("Analyze"):
