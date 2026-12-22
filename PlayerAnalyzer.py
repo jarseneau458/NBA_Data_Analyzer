@@ -3,6 +3,15 @@ from nba_api.stats.static import players
 
 from BaseAnalyzer import BaseAnalyzer
 
+CUSTOM_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Referer": "https://www.nba.com/",
+    "Origin": "https://www.nba.com",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+
+
 
 class PlayerAnalyzer(BaseAnalyzer):
     def __init__(self, full_name, season='2025-26', season_type='Regular Season'):
@@ -18,8 +27,13 @@ class PlayerAnalyzer(BaseAnalyzer):
 
 
         #gets player from nba_api
-
-        log = playergamelog.PlayerGameLog(self.player_id, season=season, season_type_all_star=season_type)
+        log = playergamelog.PlayerGameLog(
+            self.player_id,
+            season=season,
+            season_type_all_star=season_type,
+            headers=CUSTOM_HEADERS,
+            timeout=10,
+        )
         self.df = log.get_data_frames()[0]
 
 
